@@ -14,10 +14,9 @@ COPY package*.json ./
 RUN npm ci --omit=dev
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
-COPY --from=builder /app/next.config.js ./next.config.js
-COPY --from=builder /app/next-i18next.config.js ./next-i18next.config.js 2>/dev/null || true
+COPY --from=builder /app/next.config.ts ./next.config.ts
 COPY --from=builder /app/src ./src
 
 EXPOSE 3000
-ENV PORT 3000
+ENV PORT=3000
 CMD ["npm", "start"]
